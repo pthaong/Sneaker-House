@@ -120,6 +120,8 @@ public class SecurityConfig {
                                 "/api/brands/**",
                                 "/api/products",
                                 "/api/products/**",
+                                "/api/product-details",
+                                "/api/product-details/**",
                                 "/api/flash-sales",
                                 "/api/flash-sales/**",
                                 "/api/collections",
@@ -127,7 +129,8 @@ public class SecurityConfig {
                                 "/api/news",
                                 "/api/news/**"
                         ).permitAll()
-
+// Cho phep Spring Boot xu ly loi HTTP 404/500
+.requestMatchers("/error").permitAll()
                         // Các API khác vẫn yêu cầu đăng nhập
                         .anyRequest().authenticated()
                 )

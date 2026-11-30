@@ -10,24 +10,29 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductRepository
         extends JpaRepository<Product, Long>,
                 JpaSpecificationExecutor<Product> {
 
-    // San pham noi bat
+    // =========================================
+    // TRANG CHỦ - GIỮ NGUYÊN CHỨC NĂNG
+    // =========================================
+
+    // Sản phẩm nổi bật
     List<Product>
     findTop8ByActiveTrueAndFeaturedTrueOrderByCreatedAtDesc();
 
-    // San pham moi ve
+    // Sản phẩm mới về
     List<Product>
     findTop8ByActiveTrueOrderByCreatedAtDesc();
 
-    // San pham ban chay
+    // Sản phẩm bán chạy
     List<Product>
     findTop8ByActiveTrueOrderBySoldCountDesc();
 
-    // Flash Sale con han, con hang va co gia giam hop le
+    // Flash Sale còn hạn, còn hàng và có giá giảm hợp lệ
     @Query("""
         SELECT p
         FROM Product p
@@ -41,5 +46,20 @@ public interface ProductRepository
     List<Product>
     findByActiveTrueAndFlashSaleEndAfterOrderByFlashSaleEndAsc(
             @Param("now") LocalDateTime now
+    );
+
+    // =========================================
+    // PRODUCT DETAIL - LEADER
+    // =========================================
+
+    // Lấy sản phẩm đang hoạt động theo ID
+    Optional<Product> findByIdAndActiveTrue(Long id);
+
+    // Lấy tối đa 8 sản phẩm liên quan cùng danh mục,
+    // loại trừ sản phẩm hiện tại, ưu tiên bán chạy
+    List<Product>
+    findTop8ByCategory_IdAndActiveTrueAndIdNotOrderBySoldCountDesc(
+            Long categoryId,
+            Long excludedProductId
     );
 }
