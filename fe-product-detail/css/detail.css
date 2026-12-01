@@ -1,0 +1,1231 @@
+
+/* =====================================================
+   SNEAKER HOUSE - PRODUCT DETAIL V2
+   FIX GIAO DIEN THEO MAU PUMA
+   CHI AP DUNG CHO TRANG PRODUCT DETAIL
+===================================================== */
+
+body.pd-site {
+  --pd-red: #c9182b;
+  --pd-black: #171717;
+  --pd-border: #e2e4e8;
+  background: #fff;
+  color: var(--pd-black);
+}
+
+body.pd-site [hidden] {
+  display: none !important;
+}
+
+/* FIX ICON SVG BI PHONG TO */
+
+body.pd-site svg.pd-icon {
+  display: inline-block !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.pd-site .pd-gallery__pending-body svg.pd-icon {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px;
+  max-width: 38px;
+  max-height: 38px;
+}
+
+/* KHUNG NOI DUNG */
+
+body.pd-site .pd-page {
+  background: #fff;
+  padding-bottom: 64px;
+}
+
+body.pd-site .pd-container {
+  width: calc(100% - 64px);
+  max-width: 1380px;
+  margin-inline: auto;
+}
+
+body.pd-site .pd-breadcrumb {
+  padding: 15px 0 21px;
+  font-size: 12px;
+}
+
+body.pd-site .pd-status {
+  font-size: 14px;
+}
+
+/* BO CUC ANH TRAI / THONG TIN PHAI */
+
+body.pd-site .pd-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(340px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+body.pd-site .pd-info {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+}
+
+body.pd-site .pd-info__title {
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.25;
+}
+
+body.pd-site .pd-price {
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border: 0;
+}
+
+body.pd-site .pd-price__current {
+  color: var(--pd-red);
+}
+
+body.pd-site .pd-divider {
+  margin: 0 0 20px;
+  border-top: 1px solid var(--pd-border);
+}
+
+/* LUOI ANH SAN PHAM 2 COT */
+
+body.pd-site .pd-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body.pd-site .pd-gallery__tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1.12;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #f4f4f4;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+body.pd-site .pd-gallery__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+body.pd-site .pd-gallery__tile:hover img {
+  transform: scale(1.03);
+}
+
+body.pd-site .pd-gallery__tile--pending {
+  border: 1px dashed #d0d2d6;
+  cursor: default;
+}
+
+body.pd-site .pd-gallery__pending-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px;
+  color: #858b94;
+  font-size: 13px;
+  text-align: center;
+}
+
+body.pd-site .pd-gallery__magnify {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px #0002;
+}
+
+body.pd-site .pd-gallery__note {
+  margin: 12px 0;
+  color: #69707b;
+  font-size: 12px;
+}
+
+/* MAU SAC: HINH ANH DOI GIAY */
+
+body.pd-site .pd-options {
+  margin-bottom: 22px;
+}
+
+body.pd-site .pd-options legend {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+body.pd-site .pd-colors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body.pd-site .pd-colors button.pd-color {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 1px solid #dfe2e6;
+  border-radius: 2px;
+  background: #f6f6f6;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body.pd-site .pd-colors button.pd-color[aria-pressed="true"] {
+  border: 2px solid #171717;
+  box-shadow: none;
+  padding: 1px;
+}
+
+body.pd-site .pd-color img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+body.pd-site .pd-color__name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #ffffffd9;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 9px;
+  padding: 2px;
+}
+
+body.pd-site .pd-color__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+body.pd-site .pd-hint {
+  margin: 9px 0 0;
+  color: #747b85;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* SIZE VA TRANG THAI HET HANG */
+
+body.pd-site legend.pd-size-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.pd-site .pd-text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #383b40;
+  text-decoration: underline;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+body.pd-site .pd-sizes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body.pd-site .pd-sizes button.pd-size {
+  min-height: 48px;
+  border-radius: 2px;
+  font-size: 12px;
+  padding: 5px;
+}
+
+body.pd-site .pd-sizes button.pd-size--out {
+  background: #e5e6e8;
+  color: #878b92;
+}
+
+body.pd-site .pd-sizes button.pd-size--out[aria-pressed="true"] {
+  background: #e5e6e8;
+  color: #171717;
+  border: 2px solid var(--pd-red);
+}
+
+body.pd-site .pd-sizes button.pd-size--unknown {
+  border-style: dashed;
+}
+
+body.pd-site .pd-stock--out {
+  color: var(--pd-red);
+  font-weight: 700;
+}
+
+body.pd-site .pd-stock--low {
+  color: #b26a00;
+  font-weight: 700;
+}
+
+/* NUT MUA HANG */
+
+body.pd-site .pd-quantity {
+  margin-bottom: 18px;
+}
+
+body.pd-site .pd-actions {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 9px;
+}
+
+body.pd-site .pd-actions__wishlist {
+  width: 54px;
+  height: 54px;
+}
+
+body.pd-site .pd-actions__cart {
+  width: 100%;
+}
+
+body.pd-site .pd-alert-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 1px solid #171717;
+  background: #fff;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.pd-site .pd-alert-button:hover {
+  background: #171717;
+  color: #fff;
+}
+
+/* CHINH SACH GIAO HANG */
+
+body.pd-site .pd-benefits {
+  margin-top: 18px;
+  padding: 16px 0;
+}
+
+body.pd-site .pd-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #59616c;
+  font-size: 13px;
+}
+
+/* MIEU TA NGAN */
+
+body.pd-site .pd-description-preview {
+  border-bottom: 1px solid var(--pd-border);
+  padding: 15px 0;
+}
+
+body.pd-site .pd-description-preview__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.pd-site .pd-description-preview p {
+  margin: 0 0 10px;
+  color: #6a7280;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* SAN PHAM DA XEM GAN DAY */
+
+body.pd-site .pd-recent {
+  padding-top: 68px;
+  padding-bottom: 60px;
+}
+
+body.pd-site .pd-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+body.pd-site .pd-eyebrow {
+  color: var(--pd-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+
+body.pd-site .pd-section-head h2,
+body.pd-site .pd-full-description h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.3vw, 30px);
+}
+
+body.pd-site .pd-carousel-nav {
+  display: flex;
+  gap: 9px;
+}
+
+body.pd-site .pd-carousel-nav button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+body.pd-site .pd-recent__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 42px) / 4);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 16px;
+}
+
+body.pd-site .pd-card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+body.pd-site .pd-card__image {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.1;
+  background: #f4f4f4;
+  overflow: hidden;
+}
+
+body.pd-site .pd-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body.pd-site .pd-card__discount {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--pd-red);
+  color: #fff;
+  padding: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+body.pd-site .pd-card__brand {
+  display: block;
+  margin: 12px 0 5px;
+  color: #858991;
+  font-size: 11px;
+}
+
+body.pd-site .pd-card__name {
+  display: block;
+  margin-bottom: 7px;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+body.pd-site .pd-card__price {
+  color: var(--pd-red);
+  font-size: 14px;
+}
+
+body.pd-site .pd-card__old {
+  color: #888;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* CHI TIET SAN PHAM O CUOI TRANG */
+
+body.pd-site .pd-full-description {
+  scroll-margin-top: 28px;
+}
+
+body.pd-site .pd-full-description__panel {
+  background: #f4f5f6;
+  padding: 40px 46px;
+}
+
+body.pd-site .pd-full-description h3 {
+  margin: 27px 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+body.pd-site .pd-full-description__text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #4e5863;
+  white-space: pre-line;
+}
+
+body.pd-site .pd-full-description ul {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+body.pd-site .pd-full-description dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  gap: 10px;
+}
+
+body.pd-site .pd-full-description dd {
+  margin: 0;
+}
+
+/* HOP THOAI */
+
+body.pd-site dialog.pd-modal {
+  max-width: calc(100vw - 30px);
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  box-shadow: 0 20px 70px #0006;
+  font-family: inherit;
+  color: #171717;
+}
+
+body.pd-site dialog.pd-modal::backdrop {
+  background: #000b;
+}
+
+body.pd-site .pd-modal__close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+}
+
+body.pd-site .pd-image-modal {
+  width: min(1040px, 95vw);
+  padding: 20px !important;
+}
+
+body.pd-site .pd-image-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.pd-site .pd-image-modal img {
+  display: block;
+  width: calc(100% - 100px);
+  height: 75vh;
+  object-fit: contain;
+}
+
+body.pd-site .pd-image-modal__nav {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #eee;
+  cursor: pointer;
+}
+
+body.pd-site .pd-alert-modal {
+  width: min(450px, 95vw);
+}
+
+body.pd-site .pd-alert-modal__form {
+  display: grid;
+  gap: 14px;
+  padding: 37px 30px 28px;
+}
+
+body.pd-site .pd-alert-modal__form h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+body.pd-site .pd-alert-modal__form input {
+  padding: 13px;
+  border: 1px solid #ccc;
+  font: inherit;
+}
+
+body.pd-site .pd-alert-modal__submit {
+  min-height: 48px;
+  border: 0;
+  background: #171717;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.pd-site .pd-size-modal {
+  width: min(480px, 95vw);
+  padding: 40px 30px !important;
+}
+
+body.pd-site .pd-size-modal p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  body.pd-site .pd-product {
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    gap: 18px;
+  }
+
+  body.pd-site .pd-colors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  body.pd-site .pd-container {
+    width: calc(100% - 32px);
+  }
+
+  body.pd-site .pd-product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.pd-site .pd-info {
+    position: static;
+  }
+
+  body.pd-site .pd-recent__track {
+    grid-auto-columns: calc((100% - 14px) / 2);
+  }
+}
+
+@media (max-width: 520px) {
+  body.pd-site .pd-container {
+    width: calc(100% - 22px);
+  }
+
+  body.pd-site .pd-gallery__grid {
+    gap: 6px;
+  }
+
+  body.pd-site .pd-gallery__tile {
+    aspect-ratio: 1 / 1.14;
+  }
+
+  body.pd-site .pd-colors,
+  body.pd-site .pd-sizes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.pd-site .pd-recent__track {
+    grid-auto-columns: 78%;
+  }
+
+  body.pd-site .pd-full-description__panel {
+    padding: 26px 18px;
+  }
+
+  body.pd-site .pd-image-modal img {
+    width: calc(100% - 65px);
+    height: 60vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.pd-site .pd-gallery__tile img {
+    transition: none;
+  }
+
+  body.pd-site .pd-recent__track {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================
+   PUMA-STYLE REFINEMENT
+   Color thumbnails, size grid and buttons
+============================================ */
+
+/* Xóa các khung fieldset thừa */
+body.pd-site fieldset.pd-options,
+body.pd-site fieldset.pd-options--colors,
+body.pd-site fieldset.pd-options--sizes {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 0 24px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+body.pd-site .pd-options legend {
+  display: block;
+  float: none;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 14px;
+  border: 0;
+  color: #222;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+body.pd-site .pd-options legend strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Màu sắc bằng ảnh giày */
+body.pd-site .pd-colors {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+body.pd-site .pd-colors button.pd-color {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 1px solid #e3e4e7;
+  border-radius: 0;
+  box-shadow: none;
+  background: #f7f7f7;
+}
+
+body.pd-site .pd-colors button.pd-color:hover {
+  border-color: #777;
+}
+
+body.pd-site .pd-colors button.pd-color[aria-pressed="true"] {
+  border: 2px solid #171717;
+  padding: 1px;
+  box-shadow: none;
+}
+
+body.pd-site .pd-color img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Không để chú thích che gần hết ảnh thu nhỏ */
+body.pd-site .pd-color__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px;
+  font-size: 9px;
+  line-height: 1.3;
+  background: rgba(255,255,255,.87);
+}
+
+/* Tiêu đề size và hướng dẫn */
+body.pd-site .pd-size-heading {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+body.pd-site [data-size-guide] {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Lưới size nhỏ gọn */
+body.pd-site .pd-sizes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+}
+
+body.pd-site .pd-sizes button.pd-size {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  height: 41px;
+  min-height: 41px;
+  padding: 3px;
+  border: 1px solid #dedfe3;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* Size được chọn */
+body.pd-site .pd-sizes button.pd-size[aria-pressed="true"]:not(.pd-size--out) {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+/* Size xác nhận hết hàng */
+body.pd-site .pd-sizes button.pd-size--out {
+  background: #e1e2e4;
+  color: #7c8086;
+  border-color: #e1e2e4;
+}
+
+body.pd-site .pd-sizes button.pd-size--out[aria-pressed="true"] {
+  border: 2px solid #171717;
+  background: #e1e2e4;
+  color: #222;
+}
+
+/* Chưa có dữ liệu tồn kho, không giả là hết hàng */
+body.pd-site .pd-sizes button.pd-size--unknown {
+  border: 1px solid #c4c7cc;
+  background: #f9f9f9;
+  color: #43464b;
+}
+
+/* Chính sách và khu vực hành động */
+body.pd-site .pd-actions {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+
+body.pd-site .pd-actions__cart,
+body.pd-site .pd-actions__wishlist {
+  height: 52px;
+  min-height: 52px;
+  border-radius: 0;
+}
+
+body.pd-site .pd-benefits {
+  border: 0;
+  border-top: 1px solid #e4e5e7;
+  margin-top: 18px;
+  padding: 16px 0;
+}
+
+/* Popup hướng dẫn size */
+body.pd-site dialog.pd-size-modal {
+  width: min(560px, 94vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 26px !important;
+  border-radius: 0;
+}
+
+body.pd-site .pd-size-modal h2 {
+  font-size: 23px;
+  font-weight: 800;
+  margin: 0 35px 6px 0;
+}
+
+body.pd-site .pd-size-modal p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Bảng size sẽ bổ sung ở bước tiếp theo */
+body.pd-site .pd-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: 12px;
+  text-align: center;
+}
+
+body.pd-site .pd-size-table th,
+body.pd-site .pd-size-table td {
+  border: 1px solid #d9dce1;
+  padding: 9px 6px;
+}
+
+body.pd-site .pd-size-table th {
+  background: #f2f3f5;
+  font-weight: 800;
+}
+
+body.pd-site .pd-size-table tr:hover td {
+  background: #f8f8f8;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  body.pd-site .pd-colors,
+  body.pd-site .pd-sizes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body.pd-site .pd-colors,
+  body.pd-site .pd-sizes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.pd-site .pd-sizes button.pd-size {
+    min-height: 43px;
+    height: 43px;
+  }
+}
+
+/* SIZE HẾT HÀNG - CHUÔNG GIỐNG PUMA */
+
+body.pd-site .pd-sizes button.pd-size--out {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 46px;
+  min-height: 46px;
+  padding: 5px;
+  border: 1px solid #dedfe2;
+  border-radius: 2px;
+  background: #dedfe1;
+  color: #85888d;
+  opacity: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Chuông ở góc dưới bên phải */
+body.pd-site .pd-sizes .pd-size__notify {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  background: transparent;
+  color: #202833;
+  pointer-events: none;
+}
+
+/* Giới hạn kích thước SVG */
+body.pd-site .pd-sizes .pd-size__notify svg.pd-icon {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  stroke-width: 1.8;
+}
+
+/* Không vẽ thêm biểu tượng giả */
+body.pd-site .pd-sizes button.pd-size--out::after {
+  content: none;
+}
+
+/* Tooltip màu đen giống PUMA */
+body.pd-site .pd-sizes button.pd-size--out::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 11px 14px;
+  border-radius: 2px;
+  background: #26292d;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.pd-site .pd-sizes button.pd-size--out:hover::before,
+body.pd-site .pd-sizes button.pd-size--out:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Size hết hàng đang chọn */
+body.pd-site .pd-sizes button.pd-size--out[aria-pressed="true"] {
+  border: 2px solid #30343a;
+  background: #dedfe1;
+  color: #62666d;
+}
+
+/* =========================================
+   PRODUCT DETAIL - SIZE & QUANTITY FINAL
+========================================= */
+
+/* Các ô size luôn bằng nhau */
+body.pd-site .pd-sizes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+
+body.pd-site .pd-sizes button.pd-size,
+body.pd-site .pd-sizes button.pd-size--out,
+body.pd-site .pd-sizes button.pd-size--unknown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+
+  margin: 0;
+  padding: 5px 3px;
+  border-radius: 2px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Size còn hàng */
+body.pd-site .pd-sizes button.pd-size:not(.pd-size--out) {
+  border: 1px solid #d9dce0;
+  background: #fff;
+  color: #171717;
+}
+
+/* Size đang được chọn */
+body.pd-site .pd-sizes button.pd-size[aria-pressed="true"]:not(.pd-size--out) {
+  background: #171717;
+  border: 1px solid #171717;
+  color: #fff;
+}
+
+/* Size hết hàng */
+body.pd-site .pd-sizes button.pd-size--out {
+  border: 1px solid #d9dce0;
+  background: #e1e2e4;
+  color: #85888d;
+}
+
+/* Size hết hàng được chọn */
+body.pd-site .pd-sizes button.pd-size--out[aria-pressed="true"] {
+  border: 2px solid #171717;
+  background: #e1e2e4;
+  color: #62666d;
+}
+
+/* Chuông góc dưới bên phải */
+body.pd-site .pd-size__notify {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  display: flex;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body.pd-site .pd-size__notify svg.pd-icon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+}
+
+/* Xóa khoảng trống của note khi không có nội dung */
+body.pd-site [data-variant-note]:empty,
+body.pd-site [data-product-stock]:empty {
+  display: none !important;
+}
+
+/* =========================================
+   SỐ LƯỢNG
+========================================= */
+
+body.pd-site .pd-quantity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 20px;
+}
+
+body.pd-site .pd-quantity label {
+  margin: 0;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.pd-site .pd-quantity__control {
+  display: inline-flex;
+  align-items: stretch;
+  height: 46px;
+  overflow: hidden;
+  border: 1px solid #d9dce0;
+  border-radius: 5px;
+  background: #fff;
+}
+
+body.pd-site .pd-quantity__control button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #f6f6f7;
+  color: #171717;
+  font-size: 21px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+body.pd-site .pd-quantity__control button:hover {
+  background: #e7e7e9;
+}
+
+body.pd-site .pd-quantity__control button:active {
+  background: #d9dadd;
+}
+
+body.pd-site .pd-quantity__control input {
+  width: 56px;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #e3e4e7;
+  border-right: 1px solid #e3e4e7;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  outline-offset: -2px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+body.pd-site .pd-quantity__control input::-webkit-inner-spin-button,
+body.pd-site .pd-quantity__control input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  body.pd-site .pd-sizes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.pd-site .pd-quantity {
+    gap: 12px;
+  }
+}

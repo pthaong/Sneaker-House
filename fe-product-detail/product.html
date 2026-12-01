@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Chi tiết sản phẩm | Sneaker House</title>
+  <meta name="description"
+        content="Khám phá chi tiết giày sneaker chính hãng tại Sneaker House.">
+
+  <link rel="icon"
+        href="../fe-home/assets/favicon.svg"
+        type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+
+  <!-- Dùng giao diện chung của Trang chủ -->
+  <link rel="stylesheet" href="../fe-home/css/home.css">
+
+  <!-- CSS riêng, không ảnh hưởng module khác -->
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+
+<body class="pd-site">
+
+  <a class="skip-link" href="#main">
+    Bỏ qua tới nội dung chính
+  </a>
+
+  <!-- THANH THÔNG BÁO -->
+  <div class="promo">
+    <div class="wrap promo__in">
+      <span><i data-icon="truck"></i>Miễn phí giao hàng cho đơn từ 500.000đ</span>
+      <span><i data-icon="refresh"></i>Đổi trả trong 7 ngày</span>
+      <span><i data-icon="shieldCheck"></i>Hàng chính hãng 100%</span>
+      <span><i data-icon="pin"></i>Hệ thống cửa hàng</span>
+      <span>
+        <i data-icon="package"></i>
+        <a href="../fe-home/orders.html" data-link="orders">
+          Tra cứu đơn hàng
+        </a>
+      </span>
+      <span>
+        <i data-icon="headset"></i>
+        Hỗ trợ 24/7:
+        <b class="promo__tel">1900 1234</b>
+      </span>
+    </div>
+  </div>
+
+  <!-- HEADER GIỮ THEO TRANG CHỦ -->
+  <header class="head" id="top">
+
+    <div class="wrap head__in">
+
+      <a class="logo"
+         href="../fe-home/index.html"
+         aria-label="Sneaker House — Trang chủ">
+        <img
+          src="../fe-home/assets/logo-dark.png"
+          alt="Sneaker House"
+          width="1000"
+          height="290">
+      </a>
+
+      <!-- Tìm kiếm sản phẩm -->
+      <form class="search" role="search" data-search>
+        <label class="sr-only" for="q">
+          Tìm kiếm sản phẩm
+        </label>
+
+        <input
+          id="q"
+          name="q"
+          type="search"
+          placeholder="Tìm theo tên giày, mã giày, thương hiệu..."
+          autocomplete="off"
+          aria-controls="search-suggestions"
+          aria-expanded="false">
+
+        <button type="submit" aria-label="Tìm kiếm">
+          <i data-icon="search"></i>
+        </button>
+
+        <div
+          class="search__suggest"
+          id="search-suggestions"
+          data-search-suggest
+          role="region"
+          aria-label="Gợi ý sản phẩm"
+          hidden>
+
+          <div
+            class="search__suggest-grid"
+            data-search-suggest-list>
+          </div>
+
+          <button
+            class="search__suggest-all"
+            type="button"
+            data-search-suggest-all>
+            Xem tất cả kết quả
+          </button>
+        </div>
+      </form>
+
+      <!-- Tiện ích -->
+      <nav class="tools" aria-label="Tiện ích">
+
+        <a class="tool"
+           href="../fe-home/wishlist.html"
+           data-link="wishlist">
+          <i data-icon="heart"></i>
+          <span>Yêu thích</span>
+        </a>
+
+        <div class="menu" data-menu>
+          <button
+            class="tool"
+            type="button"
+            aria-expanded="false"
+            aria-controls="account-menu"
+            data-menu-btn>
+            <i data-icon="user"></i>
+            <span data-user-name>Tài khoản</span>
+            <i data-icon="chevronDown" class="chev"></i>
+          </button>
+
+          <ul
+            class="menu__list"
+            id="account-menu"
+            hidden
+            data-account-list>
+          </ul>
+        </div>
+
+        <a class="tool"
+           href="../fe-home/cart.html"
+           data-link="cart">
+          <i data-icon="cart"></i>
+          <span>Giỏ hàng</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- MENU CHÍNH -->
+    <div class="wrap navrow">
+
+      <button
+        class="cat"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mega"
+        data-mega-btn>
+        <i data-icon="menu"></i>
+        <span>Danh mục sản phẩm</span>
+        <i data-icon="chevronDown"></i>
+      </button>
+
+      <nav class="mainnav" aria-label="Điều hướng chính">
+
+        <a href="../fe-home/index.html" data-link="home">
+          Trang chủ
+        </a>
+
+        <a href="../fe-home/products.html?category=nam"
+           data-link="men">
+          Giày nam
+        </a>
+
+        <a href="../fe-home/products.html?category=nu"
+           data-link="women">
+          Giày nữ
+        </a>
+
+        <a href="../fe-home/products.html?category=tre-em"
+           data-link="kids">
+          Giày trẻ em
+        </a>
+
+        <a href="../fe-home/index.html#brands"
+           data-link="brands">
+          Thương hiệu
+        </a>
+
+        <a href="../fe-home/index.html#collections"
+           data-link="collections">
+          Bộ sưu tập
+        </a>
+
+        <a href="../fe-home/index.html#flash"
+           data-link="sale">
+          Khuyến mãi
+        </a>
+
+        <a href="../fe-home/index.html#news"
+           data-link="news">
+          Tin tức
+        </a>
+
+        <a href="#contact" data-link="contact">
+          Liên hệ
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- MEGA-MENU: GIỮ CÁC SLOT CỦA TRANG CHỦ -->
+    <div class="mega" id="mega" hidden data-mega>
+
+      <button
+        class="mega__close"
+        type="button"
+        aria-label="Đóng danh mục"
+        data-mega-close>
+        <i data-icon="x"></i>
+      </button>
+
+      <div class="wrap mega__in">
+
+        <ul
+          class="mega__main"
+          role="menu"
+          aria-label="Danh mục chính"
+          data-mega-main>
+        </ul>
+
+        <div class="mega__body" data-mega-body></div>
+
+        <aside class="mega__side">
+          <div data-mega-brands></div>
+          <div data-mega-prices></div>
+
+          <a
+            class="mega__banner"
+            href="../fe-home/index.html#flash"
+            data-mega-banner>
+
+            <span class="mega__tag">Flash Sale</span>
+            <strong>Giảm đến 50%</strong>
+            <span>
+              Sneaker chính hãng — số lượng có hạn
+            </span>
+          </a>
+        </aside>
+
+      </div>
+    </div>
+
+  </header>
+
+  <div class="mega-scrim" data-mega-scrim hidden></div>
+
+
+<!-- PRODUCT DETAIL - SNEAKER HOUSE -->
+<main id="main" class="pd-page">
+
+  <noscript>
+    <p class="pd-container pd-status">
+      Trang này cần JavaScript để tải thông tin sản phẩm.
+    </p>
+  </noscript>
+
+  <div class="pd-container">
+
+    <!-- BREADCRUMB -->
+    <nav class="pd-breadcrumb" aria-label="Đường dẫn trang">
+      <a href="../fe-home/index.html">Trang chủ</a>
+      <span>/</span>
+      <a href="../fe-home/index.html#shop">Sản phẩm</a>
+      <span>/</span>
+      <span data-product-breadcrumb>Chi tiết sản phẩm</span>
+    </nav>
+
+    <p
+      class="pd-status"
+      data-detail-status
+      role="status"
+      aria-live="polite">
+      Đang tải thông tin sản phẩm...
+    </p>
+
+    <!-- KHU VỰC SẢN PHẨM -->
+    <article
+      class="pd-product"
+      data-product-detail
+      hidden>
+
+      <!-- BÊN TRÁI: LƯỚI ẢNH -->
+      <section class="pd-gallery" aria-label="Hình ảnh sản phẩm">
+
+        <div
+          class="pd-gallery__grid"
+          data-gallery-grid>
+        </div>
+
+        <p class="pd-gallery__note" data-gallery-note hidden>
+          Sản phẩm hiện chưa có đầy đủ ảnh các góc chụp.
+          Ảnh bổ sung sẽ được cập nhật từ hệ thống.
+        </p>
+
+      </section>
+
+      <!-- BÊN PHẢI: THÔNG TIN -->
+      <section class="pd-info" aria-label="Thông tin sản phẩm">
+
+        <p class="pd-info__brand" data-product-brand></p>
+
+        <h1
+          class="pd-info__title"
+          data-product-name>
+        </h1>
+
+        <p class="pd-info__sku">
+          Mã sản phẩm:
+          <span data-product-sku></span>
+        </p>
+
+        <!-- GIÁ BÁN -->
+        <div class="pd-price">
+          <strong
+            class="pd-price__current"
+            data-product-price>
+          </strong>
+
+          <del
+            class="pd-price__original"
+            data-product-original-price
+            hidden>
+          </del>
+
+          <span
+            class="pd-price__discount"
+            data-product-discount
+            hidden>
+          </span>
+        </div>
+
+        <div class="pd-divider"></div>
+
+        <!-- MÀU SẮC BẰNG ẢNH GIÀY -->
+        <fieldset class="pd-options pd-options--colors">
+
+          <legend>
+            MÀU:
+            <strong data-selected-color>Chưa chọn</strong>
+          </legend>
+
+          <div
+            class="pd-colors"
+            data-color-options
+            role="group"
+            aria-label="Chọn màu giày">
+          </div>
+
+          <p
+            class="pd-hint"
+            data-color-image-note
+            hidden>
+          </p>
+
+        </fieldset>
+
+        <!-- KÍCH THƯỚC -->
+        <fieldset class="pd-options pd-options--sizes">
+
+          <legend class="pd-size-heading">
+            <span>
+              KÍCH THƯỚC:
+              <strong data-selected-size>Chưa chọn</strong>
+            </span>
+
+            <button
+              class="pd-text-link"
+              type="button"
+              data-size-guide>
+              Hướng dẫn chọn size
+            </button>
+          </legend>
+
+          <div
+            class="pd-sizes"
+            data-size-options
+            role="group"
+            aria-label="Chọn kích thước">
+          </div>
+
+          <p class="pd-hint" data-variant-note></p>
+
+        </fieldset>
+
+        <!-- TỒN KHO -->
+        <p
+          class="pd-stock"
+          data-product-stock
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <!-- SỐ LƯỢNG -->
+        <div class="pd-quantity">
+
+          <label for="pd-quantity">Số lượng</label>
+
+          <div class="pd-quantity__control">
+
+            <button
+              type="button"
+              data-quantity-minus
+              aria-label="Giảm số lượng">
+              −
+            </button>
+
+            <input
+              id="pd-quantity"
+              data-quantity
+              type="number"
+              value="1"
+              min="1"
+              step="1"
+              inputmode="numeric">
+
+            <button
+              type="button"
+              data-quantity-plus
+              aria-label="Tăng số lượng">
+              +
+            </button>
+
+          </div>
+        </div>
+
+        <!-- NÚT MUA HÀNG -->
+        <div class="pd-actions">
+
+          <button
+            class="pd-actions__wishlist"
+            type="button"
+            data-add-wishlist
+            aria-label="Thêm vào yêu thích"
+            aria-pressed="false">
+            <i data-icon="heart"></i>
+          </button>
+
+          <button
+            class="pd-actions__cart"
+            type="button"
+            data-add-cart
+            disabled>
+            CHỌN MÀU VÀ KÍCH THƯỚC
+          </button>
+
+        </div>
+
+        <!-- THÔNG BÁO HẾT HÀNG -->
+        <button
+          class="pd-alert-button"
+          type="button"
+          data-stock-alert
+          hidden>
+          <i data-icon="bell"></i>
+          THÔNG BÁO CHO TÔI KHI CÓ HÀNG
+        </button>
+
+        <p
+          class="pd-action-message"
+          data-action-message
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <!-- CHÍNH SÁCH CỬA HÀNG -->
+        <div class="pd-benefits">
+
+          <div>
+            <i data-icon="truck"></i>
+            <span>Miễn phí giao hàng từ 500.000đ</span>
+          </div>
+
+          <div>
+            <i data-icon="refresh"></i>
+            <span>Đổi trả trong 7 ngày theo chính sách</span>
+          </div>
+
+          <div>
+            <i data-icon="shieldCheck"></i>
+            <span>Cam kết sản phẩm chính hãng</span>
+          </div>
+
+        </div>
+
+        <!-- MIÊU TẢ NGẮN -->
+        <section
+          class="pd-description-preview"
+          aria-labelledby="pd-preview-heading">
+
+          <button
+            class="pd-description-preview__toggle"
+            type="button"
+            data-preview-toggle
+            aria-controls="pd-preview-content"
+            aria-expanded="true">
+
+            <span id="pd-preview-heading">Miêu tả</span>
+            <i data-icon="minus" data-preview-icon></i>
+
+          </button>
+
+          <div
+            id="pd-preview-content"
+            data-preview-content>
+
+            <p data-product-description-short></p>
+
+            <a
+              class="pd-text-link"
+              href="#pd-full-description"
+              data-read-more>
+              ĐỌC THÊM
+              <i data-icon="arrowDown"></i>
+            </a>
+
+          </div>
+
+        </section>
+
+      </section>
+    </article>
+  </div>
+
+  <!-- SẢN PHẨM ĐÃ XEM GẦN ĐÂY -->
+  <section
+    class="pd-container pd-recent"
+    data-recent-section
+    aria-labelledby="pd-recent-heading"
+    hidden>
+
+    <div class="pd-section-head">
+
+      <div>
+        <p class="pd-eyebrow">DÀNH CHO BẠN</p>
+        <h2 id="pd-recent-heading">
+          SẢN PHẨM ĐÃ XEM GẦN ĐÂY
+        </h2>
+      </div>
+
+      <div class="pd-carousel-nav">
+
+        <button
+          type="button"
+          data-recent-prev
+          aria-label="Sản phẩm trước">
+          <i data-icon="chevronLeft"></i>
+        </button>
+
+        <button
+          type="button"
+          data-recent-next
+          aria-label="Sản phẩm tiếp theo">
+          <i data-icon="chevronRight"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="pd-recent__track"
+      data-recent-track
+      tabindex="0"
+      aria-label="Sản phẩm đã xem gần đây">
+    </div>
+
+  </section>
+
+  <!-- MIÊU TẢ CHI TIẾT Ở CUỐI TRANG -->
+  <section
+    class="pd-container pd-full-description"
+    id="pd-full-description"
+    data-full-description-section
+    aria-labelledby="pd-full-heading"
+    hidden>
+
+    <div class="pd-full-description__panel">
+
+      <p class="pd-eyebrow">THÔNG TIN SẢN PHẨM</p>
+
+      <h2 id="pd-full-heading">
+        CHI TIẾT SẢN PHẨM
+      </h2>
+
+      <h3>CÂU CHUYỆN SẢN PHẨM</h3>
+
+      <div
+        class="pd-full-description__text"
+        data-product-description-full>
+      </div>
+
+      <section data-product-features-wrap hidden>
+        <h3>TÍNH NĂNG &amp; LỢI ÍCH</h3>
+        <ul data-product-features></ul>
+      </section>
+
+      <section data-product-specs-wrap hidden>
+        <h3>THÔNG SỐ SẢN PHẨM</h3>
+        <dl data-product-specs></dl>
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- PHÓNG TO ẢNH SẢN PHẨM -->
+<dialog
+  class="pd-modal pd-image-modal"
+  data-photo-modal
+  aria-label="Xem ảnh sản phẩm">
+
+  <button
+    class="pd-modal__close"
+    type="button"
+    data-photo-close
+    aria-label="Đóng">
+    <i data-icon="x"></i>
+  </button>
+
+  <button
+    class="pd-image-modal__nav"
+    type="button"
+    data-photo-prev
+    aria-label="Ảnh trước">
+    <i data-icon="chevronLeft"></i>
+  </button>
+
+  <img data-photo-large alt="Ảnh sản phẩm phóng to">
+
+  <button
+    class="pd-image-modal__nav"
+    type="button"
+    data-photo-next
+    aria-label="Ảnh tiếp theo">
+    <i data-icon="chevronRight"></i>
+  </button>
+
+</dialog>
+
+<!-- ĐĂNG KÝ THÔNG BÁO KHI HẾT HÀNG -->
+<dialog
+  class="pd-modal pd-alert-modal"
+  data-alert-modal
+  aria-labelledby="pd-alert-modal-title">
+
+  <form class="pd-alert-modal__form" data-alert-form>
+
+    <button
+      type="button"
+      class="pd-modal__close"
+      data-alert-close
+      aria-label="Đóng">
+      <i data-icon="x"></i>
+    </button>
+
+    <p class="pd-eyebrow">SNEAKER HOUSE</p>
+
+    <h2 id="pd-alert-modal-title">
+      THÔNG BÁO KHI CÓ HÀNG
+    </h2>
+
+    <p data-alert-product></p>
+
+    <p class="pd-hint">
+      Để lại email để được thông báo khi đúng màu và
+      kích thước giày bạn chọn có hàng trở lại.
+    </p>
+
+    <label for="pd-alert-email">Email của bạn</label>
+
+    <input
+      id="pd-alert-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="254"
+      placeholder="example@email.com">
+
+    <button
+      class="pd-alert-modal__submit"
+      type="submit"
+      data-alert-submit>
+      ĐĂNG KÝ NHẬN THÔNG BÁO
+    </button>
+
+    <p
+      class="pd-action-message"
+      data-alert-result
+      role="status"
+      aria-live="polite">
+    </p>
+
+  </form>
+
+</dialog>
+
+<!-- HƯỚNG DẪN CHỌN SIZE -->
+
+<!-- HƯỚNG DẪN CHỌN SIZE -->
+<dialog
+  class="pd-modal pd-size-modal"
+  data-size-modal
+  aria-labelledby="pd-size-title">
+
+  <button
+    type="button"
+    class="pd-modal__close"
+    data-size-close
+    aria-label="Đóng bảng size">
+    <i data-icon="x"></i>
+  </button>
+
+  <h2 id="pd-size-title">
+    HƯỚNG DẪN CHỌN SIZE
+  </h2>
+
+  <p>
+    Giày Adidas — Bảng quy đổi kích thước EU, UK,
+    US nam và chiều dài bàn chân.
+  </p>
+
+  <div style="overflow-x: auto; margin-top: 16px;">
+    <table class="pd-size-table">
+
+      <thead>
+        <tr>
+          <th scope="col">EU</th>
+          <th scope="col">UK</th>
+          <th scope="col">US NAM</th>
+          <th scope="col">CM</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr><td>36</td><td>3.5</td><td>4</td><td>22.1</td></tr>
+        <tr><td>36 ⅔</td><td>4</td><td>4.5</td><td>22.5</td></tr>
+        <tr><td>37 ⅓</td><td>4.5</td><td>5</td><td>22.9</td></tr>
+        <tr><td>38</td><td>5</td><td>5.5</td><td>23.3</td></tr>
+        <tr><td>38 ⅔</td><td>5.5</td><td>6</td><td>23.8</td></tr>
+        <tr><td>39 ⅓</td><td>6</td><td>6.5</td><td>24.2</td></tr>
+        <tr><td>40</td><td>6.5</td><td>7</td><td>24.6</td></tr>
+        <tr><td>40 ⅔</td><td>7</td><td>7.5</td><td>25.0</td></tr>
+        <tr><td>41 ⅓</td><td>7.5</td><td>8</td><td>25.5</td></tr>
+        <tr><td>42</td><td>8</td><td>8.5</td><td>25.9</td></tr>
+        <tr><td>42 ⅔</td><td>8.5</td><td>9</td><td>26.3</td></tr>
+        <tr><td>43 ⅓</td><td>9</td><td>9.5</td><td>26.7</td></tr>
+        <tr><td>44</td><td>9.5</td><td>10</td><td>27.1</td></tr>
+        <tr><td>44 ⅔</td><td>10</td><td>10.5</td><td>27.6</td></tr>
+        <tr><td>45 ⅓</td><td>10.5</td><td>11</td><td>28.0</td></tr>
+        <tr><td>46</td><td>11</td><td>11.5</td><td>28.4</td></tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <h3 style="margin-top: 22px;">
+    CÁCH ĐO CHIỀU DÀI BÀN CHÂN
+  </h3>
+
+  <p>
+    Đứng trên một tờ giấy, đánh dấu từ gót chân
+    đến đầu ngón chân dài nhất. Đo khoảng cách
+    giữa hai điểm và đối chiếu với cột CM.
+  </p>
+
+  <p>
+    Nếu nằm giữa hai kích thước, hãy cân nhắc
+    chọn theo độ ôm mong muốn của đôi giày.
+  </p>
+</dialog>
+
+  <!-- FOOTER GIỮ THEO TRANG CHỦ -->
+  <footer class="foot" id="contact">
+
+    <div class="wrap foot__in">
+
+      <div class="foot__brand">
+        <img
+          src="../fe-home/assets/logo-light.png"
+          alt="Sneaker House"
+          width="1000"
+          height="290">
+
+        <p>
+          Sneaker chính hãng cho mọi phong cách.
+          Giao hàng nhanh, đổi trả dễ dàng.
+        </p>
+      </div>
+
+      <div>
+        <h3>Cửa hàng</h3>
+        <ul>
+          <li>Hà Nội, Việt Nam</li>
+          <li>
+            Hotline:
+            <a href="tel:19001234">1900 1234</a>
+          </li>
+          <li>
+            Email:
+            <a href="mailto:cskh@sneakerhouse.vn">
+              cskh@sneakerhouse.vn
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Chính sách</h3>
+        <ul>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Chính sách vận chuyển</a></li>
+          <li><a href="#">Bảo hành &amp; bảo quản</a></li>
+          <li>
+            <a href="../fe-auth/privacy.html">
+              Chính sách bảo mật
+            </a>
+          </li>
+          <li>
+            <a href="../fe-auth/terms.html">
+              Điều khoản sử dụng
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Hỗ trợ</h3>
+        <ul>
+          <li>
+            <a href="../fe-home/orders.html">
+              Tra cứu đơn hàng
+            </a>
+          </li>
+          <li><a href="#">Hướng dẫn chọn size</a></li>
+          <li><a href="#">Câu hỏi thường gặp</a></li>
+          <li>
+            <a href="../fe-home/index.html#brands">
+              Thương hiệu
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="foot__bar">
+      <div class="wrap">
+        © Sneaker House. Bảo lưu mọi quyền.
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- THÔNG BÁO -->
+  <div
+    class="toast"
+    data-toast
+    role="status"
+    aria-live="polite"
+    hidden>
+  </div>
+
+  <!-- SCRIPT RIÊNG CỦA PRODUCT DETAIL -->
+  <script src="js/detail-config.js"></script>
+  <script src="js/detail.js"></script>
+
+</body>
+</html>

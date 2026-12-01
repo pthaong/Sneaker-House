@@ -56,7 +56,7 @@ window.HOME_CONFIG = {
   // Đường dẫn trang chi tiết sản phẩm.
   // {id} và {slug} được thay bằng dữ liệu sản phẩm.
   // Cần trỏ đến trang thật khi module chi tiết hoàn thành.
-  productUrl: 'product.html?id={id}',
+  productUrl: '../fe-product-detail/product.html?id={id}',
 
   // =====================================================
   // 4. BACKEND API ENDPOINTS
